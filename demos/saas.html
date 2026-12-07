@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -63,6 +63,11 @@ nav {
 .stat-box { background: var(--card); border: 1px solid var(--border); padding: 28px; border-radius: 8px; text-align: center; }
 .stat-num { font-size: 38px; font-weight: 700; color: var(--fg); font-family: 'JetBrains Mono', monospace; }
 .stat-sub { font-size: 12px; color: var(--muted); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.05em; }
+.nav-links a { color: inherit; text-decoration: none; }
+.nav-links a:hover { color: var(--fg); }
+.concept-note { color: var(--muted); font-size: 13px; margin: -26px 0 26px; }
+.benchmark-title { margin: 0 0 20px; font-size: 22px; }
+:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
 footer { border-top: 1px solid var(--border); padding: 32px 0; text-align: center; font-size: 12px; color: var(--muted); }
 </style>
 </head>
@@ -71,27 +76,27 @@ footer { border-top: 1px solid var(--border); padding: 32px 0; text-align: cente
   <nav>
     <div class="logo">VORTX <span class="logo-tag">CORE</span></div>
     <div class="nav-links">
-      <span>Clusters</span>
-      <span>Edge Runtime</span>
-      <span>Benchmarks</span>
+      <a href="#clusters">Clusters</a>
+      <a href="#runtime">Edge Runtime</a>
+      <a href="#benchmarks">Benchmarks</a>
     </div>
-    <a href="#" class="btn-blue" style="padding: 8px 18px; font-size: 12px;">Get API Key</a>
+    <a href="mailto:parthasarathiadhikary2812@gmail.com?subject=Vortx%20concept%20enquiry" class="btn-blue" style="padding: 8px 18px; font-size: 12px;">Discuss this concept ↗</a>
   </nav>
 
   <section class="hero">
-    <div class="badge">● 280 GLOBAL POPs ACTIVE</div>
+    <div class="badge">CONCEPT PREVIEW · SAMPLE DATA</div>
     <h1>Low-latency infrastructure for <span>autonomous AI agents.</span></h1>
-    <p>Distribute memory shards, state sync, and model failovers across edge nodes with guaranteed sub-15ms execution time.</p>
+    <p>A concept for distributing memory shards, state sync, and model failovers across edge nodes.</p>
     <div>
-      <a href="#" class="btn-blue">Deploy Sandbox Node →</a>
-      <a href="#" class="btn-dark">Read API Docs</a>
+      <a href="#runtime" class="btn-blue">View runtime example ↓</a>
+      <a href="#api-example" class="btn-dark">View API example</a>
     </div>
 
-    <div class="terminal-window">
+    <div class="terminal-window" id="runtime">
       <div class="term-bar"><div class="term-dot"></div><div class="term-dot"></div><div class="term-dot"></div></div>
-      <div class="term-body">
+      <div class="term-body" id="api-example">
         <span class="term-blue">$</span> curl -X POST https://api.vortx.io/v1/cluster/provision \<br>
-        &nbsp;&nbsp;-H "Authorization: Bearer vk_live_9482..." \<br>
+        &nbsp;&nbsp;-H "Authorization: Bearer &lt;YOUR_API_KEY&gt;" \<br>
         &nbsp;&nbsp;-d '{"region": "ap-south-1", "runtime": "distributed-v8"}'<br><br>
         <span class="term-green">✔ Status: 201 Created</span> [11.4ms]<br>
         <span style="color:#64748b;">// Cluster allocated: edge_in_bom_04 | Memory: 32GB Shared VRAM</span>
@@ -99,11 +104,15 @@ footer { border-top: 1px solid var(--border); padding: 32px 0; text-align: cente
     </div>
   </section>
 
-  <div class="stats-grid">
+  <section id="clusters" aria-labelledby="clusters-title">
+  <h2 class="benchmark-title" id="clusters-title">Illustrative cluster benchmarks</h2>
+  <p class="concept-note">Sample values for this interface concept only. No live service, API key, or sandbox is connected.</p>
+  <div class="stats-grid" id="benchmarks">
     <div class="stat-box"><div class="stat-num">11.4ms</div><div class="stat-sub">Mumbai Edge Ping</div></div>
-    <div class="stat-box"><div class="stat-num">99.999%</div><div class="stat-sub">Cluster SLA Guarantee</div></div>
+    <div class="stat-box"><div class="stat-num">99.999%</div><div class="stat-sub">Sample SLA Target</div></div>
     <div class="stat-box"><div class="stat-num">Zero</div><div class="stat-sub">Cold-Start Invocations</div></div>
   </div>
+  </section>
 
   <footer>© 2026 Vortx AI Systems. Demo design by Parthasarathi Adhikary.</footer>
 </div>

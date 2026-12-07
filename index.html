@@ -407,7 +407,7 @@ header {
   transition: transform .15s;
   border: 1px solid rgba(0,0,0,0.1);
 }
-.swatch-item:hover { transform: scale(1.05); }
+.swatch-item:hover { filter: brightness(1.08); }
 
 .switch-group {
   display: flex;
@@ -751,7 +751,8 @@ header {
               Multi-region deploys<br>
               Clear terms at checkout
             </div>
-            <button class="sub-btn" type="button">Explore plan</button>
+            <button class="sub-btn" type="button" aria-expanded="false" aria-controls="plan-details">Explore plan</button>
+            <p id="plan-details" class="plan-details" hidden>Prototype only: this sample card does not start a subscription or charge a card.</p>
           </div>
         </div>
         <div class="comp-info">
@@ -826,7 +827,7 @@ header {
       <p>Send me your project brief, Figma link, or inspiration website. I will build a <strong>free test preview frame</strong> to prove I can match the craft before you commit to anything.</p>
     </div>
     <div>
-      <a href="mailto:admin@parthasarathiadhikary.in?subject=Free%20Test%20Frame%20Request" class="tf-btn">
+      <a href="mailto:parthasarathiadhikary2812@gmail.com?subject=Free%20Test%20Frame%20Request" class="tf-btn">
         Request Free Sample Frame ↗
       </a>
     </div>
@@ -849,7 +850,7 @@ header {
           <span class="amt" data-inr="₹1,500" data-usd="$25">₹1,500</span>
           <span class="amt-sub">per task</span>
         </div>
-        <a href="mailto:admin@parthasarathiadhikary.in?subject=Quick%20Task%20Commission" class="tier-btn">Book Task</a>
+        <a href="mailto:parthasarathiadhikary2812@gmail.com?subject=Quick%20Task%20Commission" class="tier-btn">Book Task</a>
       </div>
 
       <!-- TIER 2 -->
@@ -864,7 +865,7 @@ header {
           <span class="amt" data-inr="₹4,500" data-usd="$65" style="color: var(--alert);">₹4,500</span>
           <span class="amt-sub">per full site</span>
         </div>
-        <a href="mailto:admin@parthasarathiadhikary.in?subject=Portfolio%20Site%20Commission" class="tier-btn">Get Portfolio</a>
+        <a href="mailto:parthasarathiadhikary2812@gmail.com?subject=Portfolio%20Site%20Commission" class="tier-btn">Get Portfolio</a>
       </div>
 
       <!-- TIER 3 -->
@@ -878,7 +879,7 @@ header {
           <span class="amt" data-inr="₹8,500" data-usd="$120">₹8,500</span>
           <span class="amt-sub">per project</span>
         </div>
-        <a href="mailto:admin@parthasarathiadhikary.in?subject=Multi-Section%20App%20Commission" class="tier-btn">Start Project</a>
+        <a href="mailto:parthasarathiadhikary2812@gmail.com?subject=Multi-Section%20App%20Commission" class="tier-btn">Start Project</a>
       </div>
     </div>
   </section>
@@ -888,7 +889,7 @@ header {
 <!-- PAYMENT FOOTER -->
 <footer class="policy-bar">
   <div><strong>Payments:</strong> UPI (GPay/PhonePe/Paytm) &amp; USD (Wise/PayPal). Due on completion.</div>
-  <div>Direct Contact: <a href="mailto:admin@parthasarathiadhikary.in">admin@parthasarathiadhikary.in</a></div>
+  <div>Direct Contact: <a href="mailto:parthasarathiadhikary2812@gmail.com">parthasarathiadhikary2812@gmail.com</a></div>
 </footer>
 
 <script>
@@ -917,11 +918,26 @@ btnUsd.addEventListener('click', () => {
 const telBars = document.querySelectorAll('.tel-bar');
 const telVal = document.getElementById('tel-val');
 function selectLatencyBar(b) {
-    telBars.forEach(x => x.classList.remove('active'));
+    telBars.forEach(x => {
+      x.classList.remove('active');
+      x.setAttribute('aria-pressed', 'false');
+    });
     b.classList.add('active');
+    b.setAttribute('aria-pressed', 'true');
     telVal.textContent = b.getAttribute('data-ms');
 }
+telBars.forEach(b => b.setAttribute('aria-pressed', String(b.classList.contains('active'))));
 telBars.forEach(b => ['mouseenter','focus','click'].forEach(type => b.addEventListener(type, () => selectLatencyBar(b))));
+
+// Subscription card is a visual sample, not a live checkout.
+const planButton = document.querySelector('.sub-btn');
+const planDetails = document.getElementById('plan-details');
+planButton.addEventListener('click', () => {
+  const expanded = planButton.getAttribute('aria-expanded') !== 'true';
+  planButton.setAttribute('aria-expanded', String(expanded));
+  planDetails.hidden = !expanded;
+  planButton.textContent = expanded ? 'Close plan preview' : 'Explore plan';
+});
 
 // INTERACTIVE SWATCHES
 const swatches = document.querySelectorAll('.swatch-item');

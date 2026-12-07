@@ -536,6 +536,13 @@
        BREATHING HALO
     -------------------------------------------------------------- */
     .breath-stage {
+      appearance: none;
+      border: 0;
+      padding: 0;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
       position: relative;
       width: 300px;
       height: 300px;
@@ -666,6 +673,12 @@
     }
 
     .mode-card {
+      appearance: none;
+      width: 100%;
+      color: var(--fg);
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
       background: color-mix(in oklch, var(--bg-surface) 70%, transparent);
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -737,7 +750,8 @@
       pointer-events: none;
     }
 
-    .mode-body h3 {
+    .mode-body .mode-name {
+      display: block;
       font-size: 1.25rem;
       font-weight: 400;
       letter-spacing: -0.02em;
@@ -746,7 +760,8 @@
       transition: color 450ms;
     }
 
-    .mode-body p {
+    .mode-body .mode-description {
+      display: block;
       font-size: 0.875rem;
       color: var(--muted);
       line-height: 1.5;
@@ -818,11 +833,11 @@
   <!-- NAVIGATION -->
   <header class="site-nav container">
     <div class="nav-top-row">
-      <a href="#" class="logo" data-cursor="SOMNA">
+      <a href="#top" class="logo" data-cursor="SOMNA">
         <span class="logo-symbol"></span>
         <span>Somna</span>
       </a>
-      <button id="soundToggle" class="pill-btn" aria-label="Toggle soothing ambient sound" data-cursor="LISTEN">
+      <button id="soundToggle" class="pill-btn" aria-label="Toggle soothing ambient sound" aria-pressed="false" data-cursor="LISTEN">
         <span class="sound-dot" id="soundDot"></span>
         <span id="soundLabel">Rain Soundscape</span>
       </button>
@@ -842,7 +857,7 @@
     </div>
   </header>
 
-  <main class="container">
+  <main class="container" id="top">
     <!-- HERO -->
     <section class="hero">
       <span class="hero-eyebrow">Circadian Flow</span>
@@ -853,53 +868,53 @@
       </p>
 
       <!-- INTERACTIVE CIRCADIAN BREATHING HALO -->
-      <div class="breath-stage" id="breathStage" role="button" aria-label="Interactive breathing guide" data-cursor="BREATHE">
-        <div class="halo-outer"></div>
-        <div class="halo-ring" id="haloRing"></div>
-        <div class="breath-core">
+      <button type="button" class="breath-stage" id="breathStage" aria-label="Pause breathing guide" aria-pressed="false" data-cursor="PAUSE">
+        <span class="halo-outer"></span>
+        <span class="halo-ring" id="haloRing"></span>
+        <span class="breath-core">
           <span class="breath-state" id="breathState">Inhale</span>
           <span class="breath-timer" id="breathTimer">4</span>
           <span class="breath-hint">Tap to Pause</span>
-        </div>
-      </div>
+        </span>
+      </button>
     </section>
 
     <!-- CALM ATMOSPHERE MODES -->
     <section class="section-modes">
       <h2 class="section-title">Atmospheres</h2>
       <div class="modes-grid">
-        <div class="mode-card is-active" data-freq="350" data-cursor="SELECT">
-          <div class="mode-header">
+        <button type="button" class="mode-card is-active" aria-pressed="true" data-freq="350" data-cursor="SELECT">
+          <span class="mode-header">
             <span class="mode-time">22:00 — 02:00</span>
             <span class="mode-dot"></span>
-          </div>
-          <div class="mode-body">
-            <h3>Midnight Rain</h3>
-            <p>Gentle warm drops filtered through cold glass. Releases alpha waves for sleep onset.</p>
-          </div>
-        </div>
+          </span>
+          <span class="mode-body">
+            <span class="mode-name">Midnight Rain</span>
+            <span class="mode-description">Gentle warm drops filtered through cold glass. Releases alpha waves for sleep onset.</span>
+          </span>
+        </button>
 
-        <div class="mode-card" data-freq="220" data-cursor="SELECT">
-          <div class="mode-header">
+        <button type="button" class="mode-card" aria-pressed="false" data-freq="220" data-cursor="SELECT">
+          <span class="mode-header">
             <span class="mode-time">02:00 — 05:00</span>
             <span class="mode-dot"></span>
-          </div>
-          <div class="mode-body">
-            <h3>Solitude</h3>
-            <p>Deep resonant low-frequency hum. Designed for deep delta-wave physical recovery.</p>
-          </div>
-        </div>
+          </span>
+          <span class="mode-body">
+            <span class="mode-name">Solitude</span>
+            <span class="mode-description">Deep resonant low-frequency hum. Designed for deep delta-wave physical recovery.</span>
+          </span>
+        </button>
 
-        <div class="mode-card" data-freq="520" data-cursor="SELECT">
-          <div class="mode-header">
+        <button type="button" class="mode-card" aria-pressed="false" data-freq="520" data-cursor="SELECT">
+          <span class="mode-header">
             <span class="mode-time">05:00 — 07:00</span>
             <span class="mode-dot"></span>
-          </div>
-          <div class="mode-body">
-            <h3>First Light</h3>
-            <p>Slow rising harmonic warmth. Eases the nervous system into waking clarity.</p>
-          </div>
-        </div>
+          </span>
+          <span class="mode-body">
+            <span class="mode-name">First Light</span>
+            <span class="mode-description">Slow rising harmonic warmth. Eases the nervous system into waking clarity.</span>
+          </span>
+        </button>
       </div>
     </section>
   </main>
@@ -1088,6 +1103,7 @@
       }
 
       isPlaying = !isPlaying;
+      soundToggle.setAttribute('aria-pressed', String(isPlaying));
       if (isPlaying) {
         gainNode.gain.linearRampToValueAtTime(0.35, audioCtx.currentTime + 1.2);
         soundDot.classList.add('active');
@@ -1137,6 +1153,8 @@
       isPaused = !isPaused;
       document.querySelector('.breath-hint').textContent = isPaused ? 'Tap to Resume' : 'Tap to Pause';
       breathStage.setAttribute('data-cursor', isPaused ? 'RESUME' : 'PAUSE');
+      breathStage.setAttribute('aria-label', isPaused ? 'Resume breathing guide' : 'Pause breathing guide');
+      breathStage.setAttribute('aria-pressed', String(isPaused));
     });
 
     /* -------------------------------------------------------------
@@ -1151,8 +1169,12 @@
       });
 
       card.addEventListener('click', () => {
-        cards.forEach(c => c.classList.remove('is-active'));
+        cards.forEach(c => {
+          c.classList.remove('is-active');
+          c.setAttribute('aria-pressed', 'false');
+        });
         card.classList.add('is-active');
+        card.setAttribute('aria-pressed', 'true');
 
         const freq = parseFloat(card.dataset.freq) || 350;
         if (filterNode && audioCtx) {

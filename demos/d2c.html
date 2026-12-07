@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -32,6 +32,8 @@ nav {
 }
 .logo { font-family: 'Italiana', serif; font-size: 28px; letter-spacing: 0.1em; text-transform: uppercase; }
 .links { display: flex; gap: 36px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+.links a { color: inherit; text-decoration: none; }
+.links a:hover { color: var(--ink); }
 .hero { padding: 100px 0 80px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 60px; align-items: center; }
 .badge { font-size: 11px; text-transform: uppercase; letter-spacing: 0.2em; color: var(--gold); margin-bottom: 20px; font-weight: 600; }
 .hero h1 { font-family: 'Italiana', serif; font-size: clamp(48px, 6vw, 76px); line-height: 1.05; letter-spacing: -0.01em; margin-bottom: 24px; }
@@ -57,6 +59,17 @@ nav {
 .f-box h3 { font-family: 'Italiana', serif; font-size: 24px; margin-bottom: 10px; }
 .f-box p { font-size: 14px; color: var(--muted); }
 footer { padding: 40px 0; text-align: center; font-size: 12px; color: var(--muted); }
+dialog { width: min(92vw, 520px); margin: auto; padding: 32px; border: 1px solid var(--border); background: var(--bg); color: var(--ink); box-shadow: 0 24px 80px #1c1a1740; }
+dialog::backdrop { background: #1c1a1780; }
+dialog h2 { font-family: 'Italiana', serif; font-size: 34px; margin-bottom: 8px; }
+dialog p { color: var(--muted); margin-bottom: 22px; }
+dialog label { display: block; font-size: 13px; font-weight: 600; margin: 16px 0 6px; }
+dialog select { width: 100%; padding: 12px; border: 1px solid var(--border); background: #fff; color: var(--ink); font: inherit; }
+dialog .dialog-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+dialog button { cursor: pointer; border: 0; font: inherit; }
+.dialog-close { padding: 12px 18px; background: transparent; color: var(--ink); text-decoration: underline; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+@media (max-width: 700px) { .wrap { padding-inline: 22px; } nav { gap: 18px; align-items: flex-start; flex-wrap: wrap; } .links { gap: 16px; flex-wrap: wrap; } .hero { grid-template-columns: 1fr; padding-top: 64px; gap: 34px; } .product-visual { height: 340px; } .features-strip { grid-template-columns: 1fr; } .f-box { border-right: 0; border-bottom: 1px solid var(--border); padding: 28px 22px; } .f-box:last-child { border-bottom: 0; } }
 </style>
 </head>
 <body>
@@ -64,21 +77,21 @@ footer { padding: 40px 0; text-align: center; font-size: 12px; color: var(--mute
   <nav>
     <div class="logo">Vélo Atelier</div>
     <div class="links">
-      <span>Series I</span>
-      <span>Titanium Forge</span>
-      <span>Bespoke Order</span>
+      <a href="#series">Series I</a>
+      <a href="#frame">Titanium Forge</a>
+      <a href="#build" data-open-build>Bespoke Order</a>
     </div>
-    <a href="#" class="btn-dark" style="padding: 10px 20px;">Private Viewing</a>
+    <a href="mailto:parthasarathiadhikary2812@gmail.com?subject=V%C3%A9lo%20Atelier%20private%20viewing" class="btn-dark" style="padding: 10px 20px;">Private Viewing</a>
   </nav>
 
-  <section class="hero">
+  <section class="hero" id="series">
     <div>
       <div class="badge">Edition 01 • Limited to 50 Units</div>
       <h1>Silence and speed in raw titanium.</h1>
       <p>Engineered with an internal torque sensor, carbon belt drive, and bespoke hand-welded grade 9 titanium tubing. Zero grease. Pure momentum.</p>
-      <a href="#" class="btn-dark">Configure Build →</a>
+      <a href="#build" class="btn-dark" data-open-build>Configure Build →</a>
     </div>
-    <div class="product-visual">
+    <div class="product-visual" id="frame">
       <div class="vis-num">01 / 50</div>
       <div class="vis-details">
         <div class="vis-specs">
@@ -91,7 +104,7 @@ footer { padding: 40px 0; text-align: center; font-size: 12px; color: var(--mute
     </div>
   </section>
 
-  <div class="features-strip">
+  <div class="features-strip" id="features">
     <div class="f-box">
       <h3>Carbon Drive</h3>
       <p>Maintenance-free carbon belt delivers 30,000 kilometers of silent performance without a drop of chain oil.</p>
@@ -108,5 +121,44 @@ footer { padding: 40px 0; text-align: center; font-size: 12px; color: var(--mute
 
   <footer>© 2026 Vélo Atelier Copenhagen. Demo storefront by Parthasarathi Adhikary.</footer>
 </div>
+<dialog id="build" aria-labelledby="build-title" aria-describedby="build-description">
+  <form id="build-form">
+    <h2 id="build-title">Shape your build</h2>
+    <p id="build-description">Choose a frame size and finish. This demo prepares an enquiry email; it does not place an order.</p>
+    <label for="frame-size">Frame size</label>
+    <select id="frame-size" name="frameSize">
+      <option>Small · 48 cm</option>
+      <option selected>Medium · 52 cm</option>
+      <option>Large · 56 cm</option>
+    </select>
+    <label for="frame-finish">Frame finish</label>
+    <select id="frame-finish" name="finish">
+      <option>Brushed titanium</option>
+      <option>Raw titanium</option>
+      <option>Dark ceramic coat</option>
+    </select>
+    <div class="dialog-actions">
+      <button class="btn-dark" type="submit">Send build enquiry ↗</button>
+      <button class="dialog-close" type="button" id="close-build">Cancel</button>
+    </div>
+  </form>
+</dialog>
+<script>
+const buildDialog = document.getElementById('build');
+document.querySelectorAll('[data-open-build]').forEach(link => link.addEventListener('click', event => {
+  event.preventDefault();
+  buildDialog.showModal();
+}));
+document.getElementById('close-build').addEventListener('click', () => buildDialog.close());
+document.getElementById('build-form').addEventListener('submit', event => {
+  event.preventDefault();
+  const size = document.getElementById('frame-size').value;
+  const finish = document.getElementById('frame-finish').value;
+  const subject = encodeURIComponent('Vélo Atelier build enquiry');
+  const body = encodeURIComponent('I would like to discuss this demo build.\nFrame size: ' + size + '\nFinish: ' + finish);
+  window.location.href = 'mailto:parthasarathiadhikary2812@gmail.com?subject=' + subject + '&body=' + body;
+  buildDialog.close();
+});
+</script>
 </body>
 </html>
