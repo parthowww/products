@@ -1,0 +1,111 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vortx // High-Throughput Agent Infrastructure</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0b0f17;
+  --surface: #111827;
+  --card: #162032;
+  --border: #1f2d42;
+  --fg: #f9fafb;
+  --muted: #94a3b8;
+  --blue: #38bdf8;
+  --green: #34d399;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  line-height: 1.6;
+  background-image: radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.12), transparent 50%);
+}
+.container { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--border);
+}
+.logo { font-weight: 700; font-size: 18px; display: flex; align-items: center; gap: 8px; letter-spacing: -0.02em; }
+.logo-tag { background: rgba(56, 189, 248, 0.15); color: var(--blue); padding: 2px 6px; border-radius: 4px; font-size: 10px; font-family: 'JetBrains Mono', monospace; }
+.nav-links { display: flex; gap: 28px; font-size: 14px; color: var(--muted); }
+.hero { padding: 90px 0 60px; text-align: center; }
+.badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; background: rgba(52, 211, 153, 0.1); border: 1px solid rgba(52, 211, 153, 0.2); border-radius: 99px; font-size: 11px; color: var(--green); font-family: 'JetBrains Mono', monospace; margin-bottom: 24px; }
+.hero h1 { font-size: clamp(38px, 5.5vw, 68px); font-weight: 700; line-height: 1.05; letter-spacing: -0.04em; margin-bottom: 20px; }
+.hero h1 span { color: var(--blue); }
+.hero p { font-size: 18px; color: var(--muted); max-width: 620px; margin: 0 auto 36px; }
+.btn-blue { background: var(--blue); color: #0b0f17; font-weight: 600; padding: 12px 28px; border-radius: 6px; text-decoration: none; font-size: 14px; display: inline-block; }
+.btn-dark { background: var(--card); border: 1px solid var(--border); color: var(--fg); padding: 12px 28px; border-radius: 6px; text-decoration: none; font-size: 14px; display: inline-block; margin-left: 12px; }
+.terminal-window {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  max-width: 860px;
+  margin: 40px auto 90px;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+  text-align: left;
+}
+.term-bar { background: #0e1420; padding: 10px 16px; display: flex; gap: 6px; border-bottom: 1px solid var(--border); }
+.term-dot { width: 10px; height: 10px; border-radius: 50%; background: #263347; }
+.term-body { padding: 24px; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.7; color: #cbd5e1; }
+.term-green { color: var(--green); }
+.term-blue { color: var(--blue); }
+.stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 100px; }
+.stat-box { background: var(--card); border: 1px solid var(--border); padding: 28px; border-radius: 8px; text-align: center; }
+.stat-num { font-size: 38px; font-weight: 700; color: var(--fg); font-family: 'JetBrains Mono', monospace; }
+.stat-sub { font-size: 12px; color: var(--muted); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.05em; }
+footer { border-top: 1px solid var(--border); padding: 32px 0; text-align: center; font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="container">
+  <nav>
+    <div class="logo">VORTX <span class="logo-tag">CORE</span></div>
+    <div class="nav-links">
+      <span>Clusters</span>
+      <span>Edge Runtime</span>
+      <span>Benchmarks</span>
+    </div>
+    <a href="#" class="btn-blue" style="padding: 8px 18px; font-size: 12px;">Get API Key</a>
+  </nav>
+
+  <section class="hero">
+    <div class="badge">● 280 GLOBAL POPs ACTIVE</div>
+    <h1>Low-latency infrastructure for <span>autonomous AI agents.</span></h1>
+    <p>Distribute memory shards, state sync, and model failovers across edge nodes with guaranteed sub-15ms execution time.</p>
+    <div>
+      <a href="#" class="btn-blue">Deploy Sandbox Node →</a>
+      <a href="#" class="btn-dark">Read API Docs</a>
+    </div>
+
+    <div class="terminal-window">
+      <div class="term-bar"><div class="term-dot"></div><div class="term-dot"></div><div class="term-dot"></div></div>
+      <div class="term-body">
+        <span class="term-blue">$</span> curl -X POST https://api.vortx.io/v1/cluster/provision \<br>
+        &nbsp;&nbsp;-H "Authorization: Bearer vk_live_9482..." \<br>
+        &nbsp;&nbsp;-d '{"region": "ap-south-1", "runtime": "distributed-v8"}'<br><br>
+        <span class="term-green">✔ Status: 201 Created</span> [11.4ms]<br>
+        <span style="color:#64748b;">// Cluster allocated: edge_in_bom_04 | Memory: 32GB Shared VRAM</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats-grid">
+    <div class="stat-box"><div class="stat-num">11.4ms</div><div class="stat-sub">Mumbai Edge Ping</div></div>
+    <div class="stat-box"><div class="stat-num">99.999%</div><div class="stat-sub">Cluster SLA Guarantee</div></div>
+    <div class="stat-box"><div class="stat-num">Zero</div><div class="stat-sub">Cold-Start Invocations</div></div>
+  </div>
+
+  <footer>© 2026 Vortx AI Systems. Demo design by Parthasarathi Adhikary.</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,112 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VÉLO ATELIER — Monolithic Carbon Commuters</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f5f2eb;
+  --ink: #1c1a17;
+  --muted: #6b665f;
+  --gold: #b38742;
+  --border: #dfdbd2;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  line-height: 1.6;
+}
+.wrap { max-width: 1280px; margin: 0 auto; padding: 0 40px; }
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 40px 0;
+  border-bottom: 1px solid var(--border);
+}
+.logo { font-family: 'Italiana', serif; font-size: 28px; letter-spacing: 0.1em; text-transform: uppercase; }
+.links { display: flex; gap: 36px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+.hero { padding: 100px 0 80px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 60px; align-items: center; }
+.badge { font-size: 11px; text-transform: uppercase; letter-spacing: 0.2em; color: var(--gold); margin-bottom: 20px; font-weight: 600; }
+.hero h1 { font-family: 'Italiana', serif; font-size: clamp(48px, 6vw, 76px); line-height: 1.05; letter-spacing: -0.01em; margin-bottom: 24px; }
+.hero p { font-size: 18px; color: var(--muted); line-height: 1.6; margin-bottom: 40px; font-weight: 300; }
+.btn-dark { display: inline-block; padding: 16px 36px; background: var(--ink); color: #fff; text-decoration: none; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; }
+.product-visual {
+  background: #ebe6dc;
+  border: 1px solid var(--border);
+  height: 480px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 32px;
+  position: relative;
+}
+.vis-num { font-family: 'Italiana', serif; font-size: 80px; color: rgba(28, 26, 23, 0.08); line-height: 1; }
+.vis-details { display: flex; justify-content: space-between; align-items: flex-end; }
+.vis-specs { font-size: 13px; color: var(--muted); }
+.vis-price { font-family: 'Italiana', serif; font-size: 36px; font-weight: 600; }
+.features-strip { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin: 60px 0 100px; }
+.f-box { padding: 48px 32px; border-right: 1px solid var(--border); }
+.f-box:last-child { border-right: none; }
+.f-box h3 { font-family: 'Italiana', serif; font-size: 24px; margin-bottom: 10px; }
+.f-box p { font-size: 14px; color: var(--muted); }
+footer { padding: 40px 0; text-align: center; font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <div class="logo">Vélo Atelier</div>
+    <div class="links">
+      <span>Series I</span>
+      <span>Titanium Forge</span>
+      <span>Bespoke Order</span>
+    </div>
+    <a href="#" class="btn-dark" style="padding: 10px 20px;">Private Viewing</a>
+  </nav>
+
+  <section class="hero">
+    <div>
+      <div class="badge">Edition 01 • Limited to 50 Units</div>
+      <h1>Silence and speed in raw titanium.</h1>
+      <p>Engineered with an internal torque sensor, carbon belt drive, and bespoke hand-welded grade 9 titanium tubing. Zero grease. Pure momentum.</p>
+      <a href="#" class="btn-dark">Configure Build →</a>
+    </div>
+    <div class="product-visual">
+      <div class="vis-num">01 / 50</div>
+      <div class="vis-details">
+        <div class="vis-specs">
+          <div>Titanium G9 Frame</div>
+          <div>Gates Carbon CDX Belt</div>
+          <div>Weight: 11.2 kg</div>
+        </div>
+        <div class="vis-price">€4,850</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="features-strip">
+    <div class="f-box">
+      <h3>Carbon Drive</h3>
+      <p>Maintenance-free carbon belt delivers 30,000 kilometers of silent performance without a drop of chain oil.</p>
+    </div>
+    <div class="f-box">
+      <h3>Integrated Power</h3>
+      <p>Custom 400Wh high-density battery cell concealed seamlessly within the hydroformed downtube.</p>
+    </div>
+    <div class="f-box">
+      <h3>Bespoke Geometry</h3>
+      <p>Every frame angle is measured to the millimeter against your personal riding posture and reach.</p>
+    </div>
+  </div>
+
+  <footer>© 2026 Vélo Atelier Copenhagen. Demo storefront by Parthasarathi Adhikary.</footer>
+</div>
+</body>
+</html>
