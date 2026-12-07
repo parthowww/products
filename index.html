@@ -568,6 +568,7 @@ header {
   color: var(--ink);
   transition: all .2s;
 }
+.tier-btn[type="button"] { width: 100%; cursor: pointer; font-weight: 600; }
 .tier-btn:hover, .tier-card.popular .tier-btn {
   background: var(--ink);
   color: #fff;
@@ -576,6 +577,34 @@ header {
   background: var(--alert);
   border-color: var(--alert);
 }
+.contact-dialog {
+  width: min(560px, calc(100vw - 32px));
+  max-height: min(84vh, 720px);
+  overflow: auto;
+  margin: auto;
+  padding: clamp(22px, 5vw, 36px);
+  border: 2px solid var(--ink);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 10px 10px 0 var(--alert);
+}
+.contact-dialog::backdrop { background: rgba(22, 22, 22, .68); }
+.contact-dialog-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.contact-dialog-top .sec-meta { margin: 0; }
+.contact-close { border: 1px solid var(--ink); background: transparent; color: var(--ink); padding: 8px 12px; font: inherit; cursor: pointer; }
+.contact-dialog h2 { margin: 18px 0 8px; font: 700 clamp(26px, 5vw, 36px)/1.05 "Space Grotesk", sans-serif; letter-spacing: -.04em; }
+.contact-dialog-help { color: var(--muted); max-width: 48ch; }
+.contact-recipient { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; border-top: 1px solid var(--surface-edge); margin-top: 22px; padding-top: 16px; }
+.contact-recipient dt { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+.contact-recipient dd { margin: 0; }
+.contact-recipient a { color: var(--ink); font-weight: 600; overflow-wrap: anywhere; }
+.contact-subject { margin-top: 10px; font-size: 14px; }
+.contact-subject span { color: var(--muted); }
+.contact-request-message { margin-top: 16px; padding: 14px; background: var(--ground); color: var(--ink); white-space: pre-line; user-select: text; }
+.contact-dialog-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.contact-dialog-actions .tier-btn { flex: 1 1 150px; }
+.contact-copy-email { border: 1px solid var(--ink); background: transparent; color: var(--ink); padding: 10px 14px; font: 600 11px "Space Grotesk", sans-serif; text-transform: uppercase; cursor: pointer; }
+.contact-status { min-height: 1.5em; margin-top: 12px; color: var(--muted); font-size: 13px; }
 
 /* POLICY FOOTER */
 .policy-bar {
@@ -827,7 +856,7 @@ header {
       <p>Send me your project brief, Figma link, or inspiration website. I will build a <strong>free test preview frame</strong> to prove I can match the craft before you commit to anything.</p>
     </div>
     <div>
-      <a href="mailto:parthasarathiadhikary2812@gmail.com?subject=Free%20Test%20Frame%20Request" class="tf-btn">
+      <a href="mailto:parthasarathiadhikary2812@gmail.com?subject=Free%20Test%20Frame%20Request" class="tf-btn" data-contact-subject="Free Test Frame Request" data-contact-title="Request a free sample frame">
         Request Free Sample Frame ↗
       </a>
     </div>
@@ -850,7 +879,7 @@ header {
           <span class="amt" data-inr="₹1,500" data-usd="$25">₹1,500</span>
           <span class="amt-sub">per task</span>
         </div>
-        <a href="mailto:parthasarathiadhikary2812@gmail.com?subject=Quick%20Task%20Commission" class="tier-btn">Book Task</a>
+        <a href="mailto:parthasarathiadhikary2812@gmail.com?subject=Quick%20Task%20Commission" class="tier-btn" data-contact-subject="Quick Task Commission" data-contact-title="Single UI section or fix">Book Task</a>
       </div>
 
       <!-- TIER 2 -->
@@ -865,7 +894,7 @@ header {
           <span class="amt" data-inr="₹4,500" data-usd="$65" style="color: var(--alert);">₹4,500</span>
           <span class="amt-sub">per full site</span>
         </div>
-        <a href="mailto:parthasarathiadhikary2812@gmail.com?subject=Portfolio%20Site%20Commission" class="tier-btn">Get Portfolio</a>
+        <a href="mailto:parthasarathiadhikary2812@gmail.com?subject=Portfolio%20Site%20Commission" class="tier-btn" data-contact-subject="Portfolio Site Commission" data-contact-title="Complete one-page portfolio">Get Portfolio</a>
       </div>
 
       <!-- TIER 3 -->
@@ -879,7 +908,7 @@ header {
           <span class="amt" data-inr="₹8,500" data-usd="$120">₹8,500</span>
           <span class="amt-sub">per project</span>
         </div>
-        <a href="mailto:parthasarathiadhikary2812@gmail.com?subject=Multi-Section%20App%20Commission" class="tier-btn">Start Project</a>
+        <a href="mailto:parthasarathiadhikary2812@gmail.com?subject=Multi-Section%20App%20Commission" class="tier-btn" data-contact-subject="Multi-Section App Commission" data-contact-title="Custom multi-section app">Start Project</a>
       </div>
     </div>
   </section>
@@ -892,7 +921,82 @@ header {
   <div>Direct Contact: <a href="mailto:parthasarathiadhikary2812@gmail.com">parthasarathiadhikary2812@gmail.com</a></div>
 </footer>
 
+<dialog class="contact-dialog" id="contact-dialog" aria-labelledby="contact-dialog-title" aria-describedby="contact-dialog-help">
+  <div class="contact-dialog-top">
+    <span class="sec-meta">Commission enquiry</span>
+    <button class="contact-close" id="contact-close" type="button" aria-label="Close enquiry panel">Close ×</button>
+  </div>
+  <h2 id="contact-dialog-title">Start a conversation</h2>
+  <p class="contact-dialog-help" id="contact-dialog-help">Your request is ready below. Open it in an email app, or copy the details if you don't have one set up.</p>
+  <dl class="contact-recipient">
+    <dt>To</dt>
+    <dd><a href="mailto:parthasarathiadhikary2812@gmail.com">parthasarathiadhikary2812@gmail.com</a></dd>
+  </dl>
+  <p class="contact-subject"><span>Subject:</span> <strong id="contact-subject-preview"></strong></p>
+  <p class="contact-request-message" id="contact-request-message"></p>
+  <div class="contact-dialog-actions">
+    <a class="tier-btn" id="contact-open-email" href="mailto:parthasarathiadhikary2812@gmail.com">Open email app ↗</a>
+    <button class="tier-btn" id="contact-copy-request" type="button">Copy request</button>
+    <button class="contact-copy-email" id="contact-copy-email" type="button">Copy email</button>
+  </div>
+  <p class="contact-status" id="contact-status" role="status" aria-live="polite"></p>
+</dialog>
+
 <script>
+// Commission links offer an in-page fallback when no mail app is configured.
+const contactDialog = document.getElementById('contact-dialog');
+const contactSubjectPreview = document.getElementById('contact-subject-preview');
+const contactRequestMessage = document.getElementById('contact-request-message');
+const contactOpenEmail = document.getElementById('contact-open-email');
+const contactStatus = document.getElementById('contact-status');
+const contactAddress = 'parthasarathiadhikary2812@gmail.com';
+let currentContactRequest = '';
+
+document.querySelectorAll('[data-contact-subject]').forEach(link => {
+  link.addEventListener('click', event => {
+    event.preventDefault();
+    const subject = link.dataset.contactSubject;
+    const project = link.dataset.contactTitle;
+    const body = 'Hi Parth,\n\nI am interested in ' + project + '. Could you share the next steps?';
+    currentContactRequest = 'To: ' + contactAddress + '\nSubject: ' + subject + '\n\n' + body;
+    contactDialog.querySelector('#contact-dialog-title').textContent = project;
+    contactSubjectPreview.textContent = subject;
+    contactRequestMessage.textContent = body;
+    contactOpenEmail.href = 'mailto:' + contactAddress + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    contactStatus.textContent = '';
+    contactDialog.showModal();
+  });
+});
+
+async function copyContactText(value, successMessage) {
+  try {
+    await navigator.clipboard.writeText(value);
+    contactStatus.textContent = successMessage;
+  } catch {
+    const field = document.createElement('textarea');
+    field.value = value;
+    field.setAttribute('readonly', '');
+    field.style.position = 'fixed';
+    field.style.opacity = '0';
+    document.body.appendChild(field);
+    field.select();
+    const copied = document.execCommand('copy');
+    field.remove();
+    contactStatus.textContent = copied ? successMessage : 'Copy is unavailable here. Select the email or request text above.';
+  }
+}
+
+document.getElementById('contact-copy-request').addEventListener('click', () => {
+  copyContactText(currentContactRequest, 'Request copied. Paste it into any email app or message.');
+});
+document.getElementById('contact-copy-email').addEventListener('click', () => {
+  copyContactText(contactAddress, 'Email address copied.');
+});
+document.getElementById('contact-close').addEventListener('click', () => contactDialog.close());
+contactDialog.addEventListener('click', event => {
+  if (event.target === contactDialog) contactDialog.close();
+});
+
 // CURRENCY SWITCHER (INR vs USD)
 const btnInr = document.getElementById('btn-inr');
 const btnUsd = document.getElementById('btn-usd');
