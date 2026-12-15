@@ -7,8 +7,9 @@
 <meta name="description" content="Product page design, frontend work, and interactive web details by Parthasarathi Adhikary.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=Plus+Jakarta+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
+<<<<<<< HEAD
 :root {
   --ground: #f4f1ea;
   --ink: #161616;
@@ -632,127 +633,180 @@ header {
   .pricing-grid { grid-template-columns: 1fr; }
   .tier-card { min-height: auto; }
 }
+=======
+:root{--g:#0c3b2e;--m:#e6f6dd;--p:#ec0756;--ink:#06201a;--tint:#f6fcf1;--pad:clamp(20px,5vw,72px)}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--g);color:var(--m);font:400 1.0625rem/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--p);outline-offset:3px}
+.disp{font-family:"Bricolage Grotesque","Arial Black",Impact,sans-serif;font-weight:800;line-height:.92;letter-spacing:-.03em}
+#route{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#route path{fill:none;stroke:var(--p);stroke-width:3;stroke-linecap:round}
+nav{position:fixed;inset:0 0 auto 0;z-index:30;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding:.7rem var(--pad);background:var(--g);border-bottom:1px solid #e6f6dd33;font-size:.875rem}
+nav>a{font-weight:600;text-decoration:none}
+.right{display:flex;align-items:center;gap:1.25rem}
+.cur{display:inline-flex;border:1px solid var(--m);border-radius:6px;padding:2px}
+.cur button{font:inherit;font-size:.8125rem;background:none;border:0;color:var(--m);padding:.25rem .7rem;border-radius:4px;cursor:pointer}
+.cur button.on{background:var(--m);color:var(--ink);font-weight:600}
+main{position:relative;z-index:2}
+.tall{position:relative}
+.stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#hero{height:300vh}
+#hero .stick{display:flex;flex-direction:column;justify-content:center;padding:4rem var(--pad) 0}
+h1{font-size:clamp(2.75rem,10vw,9rem);margin:0;max-width:16ch}
+h1 span{display:inline-block;margin-right:.18em;will-change:transform}
+#sub{max-width:34rem;font-size:clamp(1.0625rem,2vw,1.375rem);margin:2rem 0 0;opacity:0}
+.band{background:var(--p);color:var(--ink);overflow:hidden;white-space:nowrap;padding:.8rem 0;transform:rotate(-2deg);margin:-1rem -2rem 5rem;position:relative;z-index:3}
+.band div{display:inline-block;font-size:1.875rem;will-change:transform}
+#work{height:380vh}
+#work .stick{display:flex;align-items:center}
+#wbg{position:absolute;left:0;top:50%;margin-top:-17vw;font-size:34vw;color:var(--m);opacity:.07;white-space:nowrap;pointer-events:none}
+#track{display:flex;gap:3vw;padding:4rem 8vw 0;will-change:transform;position:relative}
+.wcard{flex:0 0 min(82vw,30rem);height:min(68vh,34rem);background:var(--m);color:var(--ink);border-radius:1.25rem;overflow:hidden;display:flex;flex-direction:column;will-change:transform}
+.wtop{flex:0 0 42%;display:grid;place-items:center;font-size:clamp(2.5rem,7vw,4rem)}
+.wbody{flex:1;padding:1.25rem 1.5rem;display:flex;flex-direction:column;justify-content:space-between;gap:.75rem}
+.wbody h3{margin:0;font-size:1.375rem;line-height:1.1;letter-spacing:-.02em}
+.wbody p{margin:.4rem 0 0;font-size:.9375rem}
+.tags{display:flex;gap:.4rem;flex-wrap:wrap;font-size:.75rem}
+.tags span{border:1px solid var(--ink);border-radius:99px;padding:.1rem .6rem}
+.go{align-self:flex-start;background:var(--p);color:#fff;font-weight:600;text-decoration:none;padding:.55rem 1.1rem;border-radius:6px;font-size:.9375rem}
+#wid{height:240vh}
+#wid .stick{background:var(--m);color:var(--ink);padding:5rem var(--pad) 2rem;display:flex;flex-direction:column;justify-content:center;clip-path:inset(100% 0 0 0)}
+h2{font-size:clamp(2rem,6vw,4.5rem);margin:0 0 2rem;max-width:18ch}
+.wgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+.wg{background:var(--tint);border:2px solid var(--ink);border-radius:10px;padding:1.25rem;display:flex;flex-direction:column;gap:.75rem;min-height:15rem}
+.wg h4{margin:0;font-size:1.0625rem}
+.wg small{font-size:.8125rem;opacity:.8}
+.sub-btn{font:600 .875rem "Plus Jakarta Sans",sans-serif;padding:.6rem;border:0;border-radius:6px;background:var(--demo,var(--ink));color:#fff;cursor:pointer}
+.price{font-size:2rem}
+.bars{display:flex;align-items:flex-end;gap:6px;height:80px}
+.bars button{flex:1;background:var(--ink);opacity:.25;border:0;border-radius:3px;cursor:pointer}
+.bars button.on{background:var(--p);opacity:1}
+.sw{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.sw button{height:34px;border:2px solid var(--ink);border-radius:5px;color:#fff;font:600 .6875rem "Plus Jakarta Sans",sans-serif;cursor:pointer}
+.sw button[aria-pressed=true]{outline:3px solid var(--p);outline-offset:2px}
+.row{display:flex;justify-content:space-between;align-items:center;font-size:.875rem;border-bottom:1px solid #06201a33;padding:.3rem 0}
+.pill{width:34px;height:20px;border-radius:10px;border:2px solid var(--ink);background:transparent;position:relative;cursor:pointer;padding:0}
+.pill::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:var(--ink);transition:transform .2s}
+.pill[aria-checked=true]{background:var(--ink)}
+.pill[aria-checked=true]::after{background:var(--m);transform:translateX(14px)}
+#tiers{height:280vh}
+#tiers .stick{padding:5rem var(--pad) 2rem;display:flex;flex-direction:column;justify-content:center}
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+.tier{background:var(--m);color:var(--ink);border-radius:1rem;padding:1.75rem;display:flex;flex-direction:column;justify-content:space-between;min-height:21rem;position:relative;will-change:transform}
+.tier.pop{outline:4px solid var(--p);z-index:3}
+.tier h3{font-size:1.625rem;line-height:1.05;margin:0 0 .75rem}
+.tier p{margin:0 0 1.25rem;font-size:.9375rem}
+.amt{font-size:2.75rem}
+.per{font-size:.8125rem;margin-left:.4rem}
+.tier .go{display:block;text-align:center;margin-top:1rem;align-self:auto}
+.badge{position:absolute;top:-.8rem;right:1.25rem;background:var(--p);color:#fff;font-size:.75rem;font-weight:600;padding:.15rem .6rem;border-radius:4px}
+#free{background:var(--m);color:var(--ink);padding:6rem var(--pad)}
+#free h2{max-width:20ch}
+#free p{max-width:40rem;margin:0 0 2rem;font-size:1.125rem}
+#free .go{font-size:1.125rem;padding:.9rem 1.6rem}
+footer{background:var(--g);padding:2rem var(--pad) 3rem;font-size:.875rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;position:relative;z-index:2}
+dialog{width:min(34rem,calc(100vw - 2rem));padding:clamp(1.25rem,4vw,2rem);border:2px solid var(--ink);background:var(--tint);color:var(--ink);box-shadow:10px 10px 0 var(--p)}
+dialog::backdrop{background:#06201aaa}
+dialog h2{font-size:2rem;margin:1rem 0 .5rem}
+.dtop{display:flex;justify-content:space-between;align-items:center}
+.dtop button,.dact button{font:600 .875rem "Plus Jakarta Sans",sans-serif;background:none;border:1px solid var(--ink);padding:.5rem .8rem;cursor:pointer;color:var(--ink);border-radius:4px}
+#cmsg{white-space:pre-line;background:var(--m);padding:.9rem;margin:1rem 0}
+.dact{display:flex;gap:.6rem;flex-wrap:wrap}
+.dact .go{border-radius:4px;font-size:.875rem}
+#cstat{min-height:1.5em;font-size:.8125rem;margin:.75rem 0 0}
+.rm .tall,.narrow #wid,.narrow #tiers{height:auto!important}
+.rm .stick,.narrow #wid .stick,.narrow #tiers .stick{position:relative;height:auto;min-height:0;overflow:visible;clip-path:none!important}
+.rm #hero .stick{min-height:100vh}
+.rm #work .stick{overflow-x:auto}
+.rm #sub{opacity:1}
+.rm #route{display:none}
+@media (max-width:820px){.wgrid,.tgrid{grid-template-columns:1fr}}
+>>>>>>> 203ce85 (Redesign products hub and demos)
 </style>
-<link rel="stylesheet" href="/hub.css?v=7">
 </head>
 <body>
-<a class="skip-link" href="#work-title">Skip to selected work</a>
-<canvas class="field-lines" aria-hidden="true"></canvas>
-<div class="pointer-orb" aria-hidden="true"></div>
-
-<header>
-  <nav class="nav" aria-label="Main navigation">
-    <div class="nav-left">
-      <a href="https://www.parthasarathiadhikary.in">Parthasarathi Adhikary</a>
-      <span style="color: var(--dim);">•</span>
-      <span class="nav-tag">Commissions &amp; Web Design</span>
-    </div>
-    <div class="nav-right">
-      <div class="cur-switcher">
-        <button class="cur-btn active" id="btn-inr" type="button" aria-pressed="true">₹ INR (UPI)</button>
-        <button class="cur-btn" id="btn-usd" type="button" aria-pressed="false">$ USD</button>
-      </div>
-      <a href="https://www.parthasarathiadhikary.in" target="_blank" rel="noopener noreferrer" style="color: var(--muted);">Main Portfolio ↗</a>
-    </div>
-  </nav>
-
-  <div class="hero">
-    <h1>Small, considered interfaces for real products.</h1>
-    <p>Product pages, useful interactions, and frontend systems shaped around what you are building. Browse the work, then choose the kind of help you need.</p>
-  </div>
-</header>
+<svg id="route" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><path id="rp" d="M -20 940 C 220 1020 260 560 520 600 S 780 120 1020 160"/></svg>
+<nav aria-label="Main navigation">
+<a href="https://www.parthasarathiadhikary.in">Parthasarathi Adhikary</a>
+<div class="right">
+<div class="cur"><button id="inr" class="on" type="button" aria-pressed="true">₹ INR (UPI)</button><button id="usd" type="button" aria-pressed="false">$ USD</button></div>
+<a href="https://www.parthasarathiadhikary.in" target="_blank" rel="noopener noreferrer">Main portfolio ↗</a>
+</div>
+</nav>
 
 <main>
-  <!-- FULL WEBPAGE LANDING PAGE DEMOS (DIRECT PARTHASARATHIADHIKARY.IN EMBED) -->
-  <section class="work-section" aria-labelledby="work-title">
-  <span class="sec-meta">Selected work</span>
-  <h2 class="sec-title" id="work-title">Different products. Different worlds.</h2>
+<div class="tall" id="hero"><div class="stick">
+<h1 class="disp" id="h1" aria-label="Small, considered interfaces for real products."><span>Small,</span><span>considered</span><span>interfaces</span><span>for</span><span>real</span><span>products.</span></h1>
+<p id="sub">Product pages, useful interactions, and frontend systems shaped around what you are building. Browse the work, then choose the kind of help you need.</p>
+</div></div>
 
-  <div class="landing-demos-grid">
-    <!-- DEMO 1: DIRECT PARTHASARATHIADHIKARY.IN LIVE SITE -->
-    <div class="landing-card">
-      <div class="browser-bar">
-        <div class="dots"><span></span><span></span><span></span></div>
-        <span class="url-slug">parthasarathiadhikary.in</span>
-      </div>
-      <div class="landing-frame-wrap" style="background: #f4f1ea;">
-        <iframe class="landing-iframe" src="https://www.parthasarathiadhikary.in" title="Parthasarathi Adhikary Live Portfolio"></iframe>
-        <a href="https://www.parthasarathiadhikary.in" target="_blank" rel="noopener noreferrer" class="landing-overlay">
-          <span class="open-badge">Launch Live Site ↗</span>
-        </a>
-      </div>
-      <div class="landing-info">
-        <div>
-          <h3>Parthasarathi Adhikary — Personal Portfolio</h3>
-          <p>My live production website. Pinned narrative tracks, stochastic simulation curves, custom cursor physics, and Space Grotesk editorial layout.</p>
-        </div>
-        <div class="landing-actions">
-          <div class="tag-list">
-            <span class="tag">Live Domain</span>
-            <span class="tag">Physics Motion</span>
-          </div>
-          <a href="https://www.parthasarathiadhikary.in" target="_blank" rel="noopener noreferrer" class="view-btn">Visit parthasarathiadhikary.in ↗</a>
-        </div>
-      </div>
-    </div>
+<div class="band disp" aria-hidden="true"><div id="mq"></div></div>
 
-    <!-- DEMO 2: SOMNA DEEP REST MINIMAL MOTION -->
-    <div class="landing-card">
-      <div class="browser-bar">
-        <div class="dots"><span></span><span></span><span></span></div>
-        <span class="url-slug">somna.rest</span>
-      </div>
-      <div class="landing-frame-wrap" style="background: #120e0a;">
-        <iframe class="landing-iframe" src="/demos/somna.html" title="Somna Deep Rest Landing Demo"></iframe>
-        <a href="/demos/somna.html" target="_blank" rel="noopener noreferrer" class="landing-overlay">
-          <span class="open-badge">Launch Full Page ↗</span>
-        </a>
-      </div>
-      <div class="landing-info">
-        <div>
-          <h3>Somna — Calm Sleep Architecture</h3>
-          <p>A quiet sleep brand with shifting color palettes, ambient sound, halo lighting, and a cursor that responds to the page.</p>
-        </div>
-        <div class="landing-actions">
-          <div class="tag-list">
-            <span class="tag">Concept demo</span>
-            <span class="tag">OKLCH</span>
-            <span class="tag">Smooth Motion</span>
-          </div>
-          <a href="/demos/somna.html" target="_blank" rel="noopener noreferrer" class="view-btn">View Live Page ↗</a>
-        </div>
-      </div>
-    </div>
+<div class="tall" id="work"><div class="stick">
+<div id="wbg" class="disp" aria-hidden="true">WORK WORK</div>
+<div id="track">
+<article class="wcard">
+<div class="wtop disp" style="background:#f4f1ea;color:#161616">Portfolio</div>
+<div class="wbody"><div><h3 class="disp">Parthasarathi Adhikary, personal portfolio</h3><p>My live production website. Pinned narrative tracks, stochastic simulation curves, custom cursor physics, and Space Grotesk editorial layout.</p></div>
+<div class="tags"><span>Live domain</span><span>Physics motion</span></div>
+<a class="go" href="https://www.parthasarathiadhikary.in" target="_blank" rel="noopener noreferrer">Visit the live site ↗</a></div>
+</article>
+<article class="wcard">
+<div class="wtop disp" style="background:#120e0a;color:#f0e6d8">Somna</div>
+<div class="wbody"><div><h3 class="disp">Somna, calm sleep architecture</h3><p>A quiet sleep brand with shifting color palettes, ambient sound, halo lighting, and a cursor that responds to the page.</p></div>
+<div class="tags"><span>Concept demo</span><span>OKLCH</span><span>Smooth motion</span></div>
+<a class="go" href="/demos/somna.html" target="_blank" rel="noopener noreferrer">View the full page ↗</a></div>
+</article>
+<article class="wcard">
+<div class="wtop disp" style="background:#f5f2eb;color:#2a241c">Vélo</div>
+<div class="wbody"><div><h3 class="disp">Vélo Atelier, warm editorial D2C</h3><p>Luxury Copenhagen bicycle atelier. Italiana serif typography, titanium product specs, warm sand palette, and a clean reservation funnel.</p></div>
+<div class="tags"><span>Concept demo</span><span>Editorial D2C</span><span>Italiana serif</span></div>
+<a class="go" href="/demos/d2c.html" target="_blank" rel="noopener noreferrer">View the full page ↗</a></div>
+</article>
+</div>
+</div></div>
 
-    <!-- DEMO 3: VÉLO ATELIER EDITORIAL LUXURY D2C -->
-    <div class="landing-card">
-      <div class="browser-bar">
-        <div class="dots"><span></span><span></span><span></span></div>
-        <span class="url-slug">velo-atelier.com</span>
-      </div>
-      <div class="landing-frame-wrap" style="background: #f5f2eb;">
-        <iframe class="landing-iframe" src="/demos/d2c.html" title="Vélo Luxury D2C Landing Demo"></iframe>
-        <a href="/demos/d2c.html" target="_blank" rel="noopener noreferrer" class="landing-overlay">
-          <span class="open-badge">Launch Full Page ↗</span>
-        </a>
-      </div>
-      <div class="landing-info">
-        <div>
-          <h3>Vélo Atelier — Warm Editorial D2C</h3>
-          <p>Luxury Copenhagen bicycle atelier. Italiana serif typography, titanium product specs, warm sand palette, and clean reservation funnel.</p>
-        </div>
-        <div class="landing-actions">
-          <div class="tag-list">
-            <span class="tag">Concept demo</span>
-            <span class="tag">Editorial D2C</span>
-            <span class="tag">Italiana Serif</span>
-          </div>
-          <a href="/demos/d2c.html" target="_blank" rel="noopener noreferrer" class="view-btn">View Live Page ↗</a>
-        </div>
-      </div>
-    </div>
-  </div>
+<div class="tall" id="wid"><div class="stick">
+<h2 class="disp">Small details, made tangible.</h2>
+<div class="wgrid">
+<div class="wg">
+<h4>Subscription card</h4>
+<div class="row" style="border:0"><span><b>Pro Plan</b><br><small>Annual billing</small></span><span class="price disp">$29<small>/mo</small></span></div>
+<small>Multi-region deploys. Clear terms at checkout.</small>
+<button class="sub-btn" id="plan" type="button" aria-expanded="false" aria-controls="pd">Explore plan</button>
+<small id="pd" hidden>Prototype only: this sample card does not start a subscription or charge a card.</small>
+</div>
+<div class="wg">
+<h4>Latency plot, sample values</h4>
+<span class="price disp" id="tv">11.4 ms</span>
+<div class="bars" id="bars">
+<button type="button" style="height:35%" data-ms="18.2 ms" aria-label="Show sample 18.2 millisecond reading"></button>
+<button type="button" style="height:55%" data-ms="14.6 ms" aria-label="Show sample 14.6 millisecond reading"></button>
+<button type="button" style="height:40%" data-ms="16.9 ms" aria-label="Show sample 16.9 millisecond reading"></button>
+<button type="button" style="height:75%" data-ms="12.1 ms" aria-label="Show sample 12.1 millisecond reading"></button>
+<button type="button" style="height:50%" data-ms="15.0 ms" aria-label="Show sample 15.0 millisecond reading"></button>
+<button type="button" class="on" style="height:90%" data-ms="11.4 ms" aria-label="Show sample 11.4 millisecond reading"></button>
+</div>
+<small>Hover or focus a bar to inspect an illustrative value.</small>
+</div>
+<div class="wg">
+<h4>Token controls and switches</h4>
+<div class="sw" id="sw">
+<button type="button" style="background:#ec0756" data-c="#ec0756" aria-pressed="false" aria-label="Set sample accent to pink">Pink</button>
+<button type="button" style="background:#2d5a4c" data-c="#2d5a4c" aria-pressed="false" aria-label="Set sample accent to sage">Sage</button>
+<button type="button" style="background:#395273" data-c="#395273" aria-pressed="false" aria-label="Set sample accent to nordic">Nordic</button>
+<button type="button" style="background:#1a1a1a" data-c="#1a1a1a" aria-pressed="false" aria-label="Set sample accent to ink">Ink</button>
+</div>
+<div class="row"><span>Fluid physics easing</span><button class="pill" type="button" role="switch" aria-checked="true" aria-label="Toggle fluid physics easing"></button></div>
+<div class="row"><span>Sub-second page transitions</span><button class="pill" type="button" role="switch" aria-checked="true" aria-label="Toggle sub-second page transitions"></button></div>
+<small>Pick a swatch to recolour the subscription button.</small>
+</div>
+</div>
+</div></div>
 
+<<<<<<< HEAD
   </section>
 
   <!-- INDIVIDUAL COMPONENT DEMOS SECTION -->
@@ -912,9 +966,38 @@ header {
       </div>
     </div>
   </section>
+=======
+<div class="tall" id="tiers"><div class="stick">
+<h2 class="disp">Pick a starting point.</h2>
+<div class="tgrid">
+<div class="tier">
+<div><h3 class="disp">Single UI section or fix</h3><p>A single component, hero overhaul, responsive bug cleanup, or speed fix for your current site.</p></div>
+<div><span class="amt disp" data-inr="₹1,500" data-usd="$25">₹1,500</span><span class="per">per task</span>
+<a class="go" href="mailto:parthasarathiadhikary2812@gmail.com?subject=Quick%20Task%20Commission" data-s="Quick Task Commission" data-t="a single UI section or fix">Book task</a></div>
+</div>
+<div class="tier pop">
+<span class="badge">Most popular</span>
+<div><h3 class="disp">Complete one-page portfolio</h3><p>Full personal landing page, portfolio, or project site. Clean typography, mobile responsive, deployed on your domain.</p></div>
+<div><span class="amt disp" data-inr="₹4,500" data-usd="$65">₹4,500</span><span class="per">per full site</span>
+<a class="go" href="mailto:parthasarathiadhikary2812@gmail.com?subject=Portfolio%20Site%20Commission" data-s="Portfolio Site Commission" data-t="a complete one-page portfolio">Get portfolio</a></div>
+</div>
+<div class="tier">
+<div><h3 class="disp">Custom multi-section app</h3><p>Multi-page web project, web app frontend with API wiring, custom animations, or project dashboard.</p></div>
+<div><span class="amt disp" data-inr="₹8,500" data-usd="$120">₹8,500</span><span class="per">per project</span>
+<a class="go" href="mailto:parthasarathiadhikary2812@gmail.com?subject=Multi-Section%20App%20Commission" data-s="Multi-Section App Commission" data-t="a custom multi-section app">Start project</a></div>
+</div>
+</div>
+</div></div>
+>>>>>>> 203ce85 (Redesign products hub and demos)
 
+<section id="free" aria-labelledby="ft">
+<h2 class="disp" id="ft">Want to see the direction first?</h2>
+<p>Send me your project brief, Figma link, or inspiration website. I will build a <strong>free test preview frame</strong> to prove I can match the craft before you commit to anything.</p>
+<a class="go" href="mailto:parthasarathiadhikary2812@gmail.com?subject=Free%20Test%20Frame%20Request" data-s="Free Test Frame Request" data-t="a free sample frame">Request a free sample frame ↗</a>
+</section>
 </main>
 
+<<<<<<< HEAD
 <!-- PAYMENT FOOTER -->
 <footer class="policy-bar">
   <div><strong>Payments:</strong> UPI (GPay/PhonePe/Paytm) &amp; USD (Wise/PayPal). Due on completion.</div>
@@ -1001,14 +1084,92 @@ contactDialog.addEventListener('click', event => {
 const btnInr = document.getElementById('btn-inr');
 const btnUsd = document.getElementById('btn-usd');
 const amounts = document.querySelectorAll('.amt');
+=======
+<footer>
+<div><strong>Payments:</strong> UPI (GPay/PhonePe/Paytm) and USD (Wise/PayPal). Due on completion.</div>
+<div>Direct contact: <a href="mailto:parthasarathiadhikary2812@gmail.com">parthasarathiadhikary2812@gmail.com</a></div>
+</footer>
 
-btnInr.addEventListener('click', () => {
-  btnInr.classList.add('active');
-  btnUsd.classList.remove('active');
-  btnInr.setAttribute('aria-pressed', 'true');
-  btnUsd.setAttribute('aria-pressed', 'false');
-  amounts.forEach(a => a.textContent = a.getAttribute('data-inr'));
+<dialog id="dlg" aria-labelledby="dt">
+<div class="dtop"><b>Commission enquiry</b><button id="dx" type="button" aria-label="Close enquiry panel">Close ×</button></div>
+<h2 class="disp" id="dt">Start a conversation</h2>
+<p>Your request is ready below. Open it in an email app, or copy the details if you don't have one set up.</p>
+<p><b>To:</b> <span id="dto"></span><br><b>Subject:</b> <span id="dsub"></span></p>
+<p id="cmsg"></p>
+<div class="dact"><a class="go" id="dopen" href="#">Open email app ↗</a><button id="dcr" type="button">Copy request</button><button id="dce" type="button">Copy email</button></div>
+<p id="cstat" role="status" aria-live="polite"></p>
+</dialog>
+
+<script>
+(function(){
+var MAIL="parthasarathiadhikary2812@gmail.com";
+var $=function(s){return document.querySelector(s)},$$=function(s){return [].slice.call(document.querySelectorAll(s))};
+var clamp=function(v,a,b){return Math.min(b===undefined?1:b,Math.max(a===undefined?0:a,v))};
+var ease=function(t){return 1-Math.pow(1-t,3)};
+var back=function(t){var c=1.70158;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)};
+var rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+var root=document.documentElement;
+if(rm)root.classList.add("rm");
+>>>>>>> 203ce85 (Redesign products hub and demos)
+
+var inr=$("#inr"),usd=$("#usd"),amts=$$(".amt");
+function cur(k){
+inr.classList.toggle("on",k==="inr");usd.classList.toggle("on",k==="usd");
+inr.setAttribute("aria-pressed",k==="inr");usd.setAttribute("aria-pressed",k==="usd");
+amts.forEach(function(a){a.textContent=a.getAttribute("data-"+k)});
+}
+inr.onclick=function(){cur("inr")};usd.onclick=function(){cur("usd")};
+
+var dlg=$("#dlg"),req="";
+$$("[data-s]").forEach(function(l){l.addEventListener("click",function(e){
+e.preventDefault();
+var s=l.dataset.s,body="Hi Parth,\n\nI am interested in "+l.dataset.t+". Could you share the next steps?";
+req="To: "+MAIL+"\nSubject: "+s+"\n\n"+body;
+$("#dto").textContent=MAIL;$("#dsub").textContent=s;$("#cmsg").textContent=body;
+$("#dopen").href="mailto:"+MAIL+"?subject="+encodeURIComponent(s)+"&body="+encodeURIComponent(body);
+$("#cstat").textContent="";
+dlg.showModal();
+})});
+function copy(v,ok){
+var st=$("#cstat");
+if(navigator.clipboard){navigator.clipboard.writeText(v).then(function(){st.textContent=ok},function(){st.textContent="Copy is unavailable here. Select the text above."})}
+else st.textContent="Copy is unavailable here. Select the text above.";
+}
+$("#dcr").onclick=function(){copy(req,"Request copied. Paste it into any email app or message.")};
+$("#dce").onclick=function(){copy(MAIL,"Email address copied.")};
+$("#dx").onclick=function(){dlg.close()};
+dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close()});
+
+var plan=$("#plan"),pd=$("#pd");
+plan.onclick=function(){var x=plan.getAttribute("aria-expanded")!=="true";plan.setAttribute("aria-expanded",x);pd.hidden=!x;plan.textContent=x?"Close plan preview":"Explore plan"};
+var bars=$$("#bars button"),tv=$("#tv");
+function pick(b){bars.forEach(function(x){x.classList.remove("on")});b.classList.add("on");tv.textContent=b.getAttribute("data-ms")}
+bars.forEach(function(b){["mouseenter","focus","click"].forEach(function(t){b.addEventListener(t,function(){pick(b)})})});
+$$("#sw button").forEach(function(s){s.onclick=function(){
+$$("#sw button").forEach(function(o){o.setAttribute("aria-pressed",o===s)});
+$("#wid").style.setProperty("--demo",s.getAttribute("data-c"));
+}});
+$$(".pill").forEach(function(t){t.onclick=function(){t.setAttribute("aria-checked",t.getAttribute("aria-checked")!=="true")}});
+
+function prog(el){var r=el.getBoundingClientRect();var d=el.offsetHeight-innerHeight;return d>0?clamp(-r.top/d):0}
+var words=$$("#h1 span"),h1=$("#h1"),sub=$("#sub"),hero=$("#hero");
+var work=$("#work"),track=$("#track"),cards=$$(".wcard"),wbg=$("#wbg");
+var wid=$("#wid"),widS=wid.querySelector(".stick");
+var tiers=$("#tiers"),tc=$$(".tier");
+var rp=$("#rp"),rl=rp.getTotalLength();rp.style.strokeDasharray=rl;
+var mq=$("#mq"),band=mq.parentNode,ph="pages that sell   interactions that teach   systems that scale   ";
+mq.textContent=ph+ph+ph+ph;
+var mx=0,last=scrollY,vel=0,narrow=false;
+function check(){narrow=innerWidth<820;root.classList.toggle("narrow",narrow)}
+check();addEventListener("resize",check);
+
+function render(){
+var p=prog(hero),z=clamp((p-0.8)/0.2);
+words.forEach(function(w,i){
+var q=clamp(p/0.5*1.2-i*0.12);
+w.style.transform="translateY("+((1-back(q))*-110)+"vh) rotate("+((1-ease(q))*(i%2?12:-12))+"deg)";
 });
+<<<<<<< HEAD
 
 btnUsd.addEventListener('click', () => {
   btnUsd.classList.add('active');
@@ -1108,48 +1269,35 @@ function drawField() {
   fieldContext.arc(width * 0.08, height * 0.77, 4, 0, Math.PI * 2);
   fieldContext.fillStyle = '#ec0756';
   fieldContext.fill();
+=======
+h1.style.transform="translateY("+(-z*20)+"vh)";h1.style.opacity=1-z;
+sub.style.opacity=clamp((p-0.5)/0.15)*(1-z);
+var wp=prog(work),tw=track.scrollWidth-innerWidth;
+track.style.transform="translateX("+(-wp*tw)+"px)";
+wbg.style.transform="translateX("+(wp*-40)+"vw)";
+cards.forEach(function(c){var r=c.getBoundingClientRect(),o=(r.left+r.width/2-innerWidth/2)/innerWidth;c.style.transform="translateY("+(Math.abs(o)*50)+"px) rotate("+(o*-6)+"deg)"});
+if(narrow){widS.style.clipPath="none";tc.forEach(function(c){c.style.transform="none"})}
+else{
+var e=ease(clamp(prog(wid)/0.35));
+widS.style.clipPath="inset("+((1-e)*100)+"% 0 0 0)";
+var t=ease(clamp(prog(tiers)/0.5));
+tc.forEach(function(c,i){c.style.transform="translateX("+((1-t)*(1-i)*106)+"%) rotate("+((1-t)*(i-1)*9)+"deg)"});
 }
-
-function scheduleField() {
-  if (!frameQueued) {
-    frameQueued = true;
-    requestAnimationFrame(drawField);
-  }
+var range=document.documentElement.scrollHeight-innerHeight;
+rp.style.strokeDashoffset=rl*(1-(range>0?scrollY/range:0));
+>>>>>>> 203ce85 (Redesign products hub and demos)
 }
-function updateProgress() {
-  const range = document.documentElement.scrollHeight - innerHeight;
-  scrollProgress = range > 0 ? scrollY / range : 0;
-  scheduleField();
+function loop(){
+vel=vel*0.9+(scrollY-last)*0.1;last=scrollY;
+mx-=1+Math.abs(vel)*0.7;
+var w=mq.scrollWidth/4;if(mx<=-w)mx+=w;
+mq.style.transform="translateX("+mx+"px)";
+band.style.transform="rotate("+(-2+clamp(vel*-0.15,-4,4))+"deg)";
+render();
+requestAnimationFrame(loop);
 }
-if (finePointer && !reducedMotion) {
-  document.body.classList.add('has-pointer');
-  window.addEventListener('pointermove', event => {
-    pointerX = event.clientX;
-    pointerY = event.clientY;
-    pointer.style.left = pointerX + 'px';
-    pointer.style.top = pointerY + 'px';
-    pointer.style.opacity = '1';
-    pointer.classList.toggle('is-over-link', Boolean(event.target.closest('a,button')));
-    scheduleField();
-  }, { passive: true });
-}
-if (!reducedMotion) {
-  document.body.classList.add('has-motion');
-  const revealObserver = new IntersectionObserver(entries => entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('is-inview');
-      revealObserver.unobserve(entry.target);
-    }
-  }), { threshold: 0.12 });
-  document.querySelectorAll('.landing-card,.comp-card,.tier-card').forEach(element => revealObserver.observe(element));
-  window.addEventListener('scroll', updateProgress, { passive: true });
-  window.addEventListener('resize', scheduleField, { passive: true });
-}
-drawField();
+if(rm){rp.style.strokeDashoffset=0}else{render();requestAnimationFrame(loop)}
+})();
 </script>
-
 </body>
 </html>
-
-
-

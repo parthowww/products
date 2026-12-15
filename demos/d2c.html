@@ -6,8 +6,9 @@
 <title>VÉLO ATELIER — Monolithic Carbon Commuters</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Plus+Jakarta+Sans:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
+<<<<<<< HEAD
 :root {
   --bg: #f5f2eb;
   --ink: #1c1a17;
@@ -159,6 +160,158 @@ document.getElementById('build-form').addEventListener('submit', event => {
   window.location.href = 'mailto:parthasarathiadhikary2812@gmail.com?subject=' + subject + '&body=' + body;
   buildDialog.close();
 });
+=======
+:root{--sand:#f5f2eb;--ink:#1c1a17;--gold:#b38742}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--sand);color:var(--ink);font:300 1.0625rem/1.65 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.it{font-family:Italiana,Georgia,serif;font-weight:400;letter-spacing:-.01em}
+nav{position:fixed;inset:0 0 auto 0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:1.1rem clamp(1.25rem,5vw,4rem);mix-blend-mode:difference;color:#fff;font-size:.9375rem}
+nav b{font:400 1.5rem Italiana,Georgia,serif}
+nav a{color:inherit}
+#hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:7rem clamp(1.25rem,5vw,4rem) 3rem}
+#hero small{font-weight:600;margin-bottom:1rem}
+h1{font-size:clamp(3rem,11vw,10rem);line-height:.92;margin:0 0 1.5rem;max-width:12ch}
+#hero p{max-width:34rem;margin:0 0 2rem}
+.btn{display:inline-block;background:var(--ink);color:var(--sand);padding:.95rem 1.7rem;border:0;font:600 1rem "Plus Jakarta Sans",sans-serif;cursor:pointer;text-decoration:none}
+.btn:hover{background:var(--gold)}
+#ride{height:520vh;position:relative}
+.stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--ink);color:var(--sand);display:grid;grid-template-columns:1.5fr 1fr;align-items:center;gap:1rem;padding:0 clamp(1.25rem,5vw,4rem)}
+#bike{width:100%;height:auto;overflow:visible}
+#bike *{fill:none;stroke:var(--sand);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+#bike .sp{stroke-width:1.5;opacity:.6}
+#bike .g{stroke:var(--gold);stroke-width:7}
+.co{position:absolute;top:50%;margin-top:-6rem;right:clamp(1.25rem,5vw,4rem);width:min(24rem,36vw);opacity:0;transform:translateY(20px);transition:opacity .4s,transform .4s}
+.co.on{opacity:1;transform:none}
+.co h3{font-size:2.5rem;margin:0 0 .5rem;color:var(--gold);line-height:1}
+.co p{margin:0}
+#odo{position:absolute;left:clamp(1.25rem,5vw,4rem);bottom:2rem;font-size:1.25rem;color:var(--gold)}
+#buy{padding:7rem clamp(1.25rem,5vw,4rem);display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:end}
+#buy h2{font-size:clamp(2.5rem,7vw,6rem);line-height:.95;margin:0}
+.price{font-size:clamp(3rem,8vw,6rem);color:var(--gold);line-height:1;display:block;margin:1rem 0}
+ul{list-style:none;padding:0;margin:0 0 2rem}
+li{padding:.5rem 0;border-bottom:1px solid #1c1a1730}
+footer{background:var(--ink);color:var(--sand);padding:2rem clamp(1.25rem,5vw,4rem);font-size:.875rem}
+dialog{width:min(30rem,calc(100vw - 2rem));padding:2rem;border:2px solid var(--ink);background:var(--sand);color:var(--ink)}
+dialog::backdrop{background:#1c1a17bb}
+dialog h2{font-size:2.25rem;margin:0 0 .5rem}
+label{display:block;font-weight:600;font-size:.875rem;margin:1rem 0 .3rem}
+select{width:100%;font:inherit;padding:.7rem;border:1px solid var(--ink);background:#fff;color:var(--ink)}
+.acts{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1.5rem}
+.acts .ghost{background:none;color:var(--ink);border:1px solid var(--ink)}
+.rm #ride{height:auto}
+.rm .stick{position:relative;height:auto;min-height:100vh}
+.rm .co{opacity:1;transform:none;position:static;width:auto;margin-top:1rem}
+@media (max-width:760px){.stick{grid-template-columns:1fr;align-content:center}.co{position:absolute;top:auto;margin-top:0;right:auto;left:1.25rem;bottom:5rem;width:calc(100% - 2.5rem)}#buy{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav><b>Vélo Atelier</b><a href="#buy">Private viewing</a></nav>
+
+<section id="hero">
+<small>Edition 01 · Limited to 50 units</small>
+<h1 class="it">Silence and speed in raw titanium.</h1>
+<p>Engineered with an internal torque sensor, carbon belt drive, and bespoke hand-welded grade 9 titanium tubing. Zero grease. Pure momentum.</p>
+<div><button class="btn open" type="button">Configure build</button></div>
+</section>
+
+<section id="ride" aria-label="The bicycle, drawn as you scroll">
+<div class="stick">
+<svg id="bike" viewBox="0 0 900 460" role="img" aria-label="Line drawing of the Vélo titanium bicycle">
+<g id="wheels">
+<circle id="w1" cx="210" cy="300" r="120" pathLength="1"/>
+<circle id="w2" cx="690" cy="300" r="120" pathLength="1"/>
+<g id="sp1" class="spk"></g><g id="sp2" class="spk"></g>
+</g>
+<g id="frame">
+<path d="M440 300 L400 130" pathLength="1"/>
+<path d="M400 130 L610 150" pathLength="1"/>
+<path d="M440 300 L610 150" pathLength="1"/>
+<path d="M610 150 L630 90" pathLength="1"/>
+<path d="M630 90 L690 300" pathLength="1"/>
+<path d="M440 300 L210 300" pathLength="1"/>
+<path d="M400 130 L210 300" pathLength="1"/>
+<path d="M360 110 L440 110 M400 110 L400 130" pathLength="1"/>
+<path d="M610 82 L660 76" pathLength="1"/>
+</g>
+<path id="belt" class="g" d="M215 312 L440 312" pathLength="1"/>
+<rect id="batt" class="g" x="470" y="205" width="120" height="22" rx="11" transform="rotate(-41 530 216)" pathLength="1"/>
+<g id="geo"><path class="g" d="M440 360 L440 395 M400 130 L400 90 M440 392 L690 392 M690 372 L690 412" pathLength="1"/></g>
+</svg>
+<div class="co" id="c0"><h3 class="it">Carbon Drive</h3><p>Maintenance-free carbon belt delivers 30,000 kilometers of silent performance without a drop of chain oil.</p></div>
+<div class="co" id="c1"><h3 class="it">Integrated Power</h3><p>Custom 400Wh high-density battery cell concealed seamlessly within the hydroformed downtube.</p></div>
+<div class="co" id="c2"><h3 class="it">Bespoke Geometry</h3><p>Every frame angle is measured to the millimeter against your personal riding posture and reach.</p></div>
+<div id="odo" class="it">01 / 50</div>
+</div>
+</section>
+
+<section id="buy">
+<h2 class="it">Titanium Forge, Series I</h2>
+<div>
+<span class="price it">€4,850</span>
+<ul><li>Titanium G9 frame</li><li>Gates Carbon CDX belt</li><li>Weight: 11.2 kg</li></ul>
+<button class="btn open" type="button">Configure build</button>
+</div>
+</section>
+
+<footer>© 2026 Vélo Atelier Copenhagen. Demo storefront by Parthasarathi Adhikary.</footer>
+
+<dialog id="dlg" aria-labelledby="dt">
+<h2 class="it" id="dt">Shape your build</h2>
+<p>Choose a frame size and finish. This demo prepares an enquiry email; it does not place an order.</p>
+<label for="sz">Frame size</label>
+<select id="sz"><option>Small · 48 cm</option><option selected>Medium · 52 cm</option><option>Large · 56 cm</option></select>
+<label for="fn">Frame finish</label>
+<select id="fn"><option>Brushed titanium</option><option>Raw titanium</option><option>Dark ceramic coat</option></select>
+<div class="acts"><a class="btn" id="send" href="#">Send build enquiry ↗</a><button class="btn ghost" id="cx" type="button">Cancel</button></div>
+</dialog>
+
+<script>
+(function(){
+var MAIL="parthasarathiadhikary2812@gmail.com";
+var $=function(s){return document.querySelector(s)};
+var clamp=function(v,a,b){return Math.min(b===undefined?1:b,Math.max(a===undefined?0:a,v))};
+var rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+if(rm)document.documentElement.classList.add("rm");
+var dlg=$("#dlg");
+[].slice.call(document.querySelectorAll(".open")).forEach(function(b){b.onclick=function(){upd();dlg.showModal()}});
+function upd(){
+var s=$("#sz").value,f=$("#fn").value;
+$("#send").href="mailto:"+MAIL+"?subject="+encodeURIComponent("Vélo build enquiry")+"&body="+encodeURIComponent("Hi,\n\nI would like to enquire about a Vélo Titanium Forge in size "+s+", finish "+f+".")
+}
+$("#sz").onchange=upd;$("#fn").onchange=upd;
+$("#cx").onclick=function(){dlg.close()};
+dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close()});
+
+function spokes(id,cx){
+var h="";
+for(var i=0;i<12;i++){var a=i*Math.PI/6;h+='<line class="sp" x1="'+cx+'" y1="300" x2="'+(cx+Math.cos(a)*118).toFixed(1)+'" y2="'+(300+Math.sin(a)*118).toFixed(1)+'"/>'}
+$(id).innerHTML=h;
+}
+spokes("#sp1",210);spokes("#sp2",690);
+var draws=[].slice.call(document.querySelectorAll("#w1,#w2,#frame path,#belt,#batt,#geo path"));
+draws.forEach(function(e){e.style.strokeDasharray="1";e.style.strokeDashoffset=1});
+var ride=$("#ride"),co=[$("#c0"),$("#c1"),$("#c2")],odo=$("#odo");
+function setD(el,p){el.style.strokeDashoffset=1-clamp(p)}
+function render(){
+var r=ride.getBoundingClientRect(),d=ride.offsetHeight-innerHeight;
+var p=rm?1:clamp(-r.top/d);
+setD($("#w1"),p/0.18);setD($("#w2"),(p-0.04)/0.18);
+document.querySelectorAll("#frame path").forEach(function(e,i){setD(e,(p-0.15-i*0.03)/0.18)});
+setD($("#belt"),(p-0.42)/0.12);
+setD($("#batt"),(p-0.64)/0.1);
+document.querySelectorAll("#geo path").forEach(function(e){setD(e,(p-0.85)/0.1)});
+var ang=p*1080;
+$("#sp1").setAttribute("transform","rotate("+ang+" 210 300)");
+$("#sp2").setAttribute("transform","rotate("+ang+" 690 300)");
+var on=p<0.4?-1:p<0.62?0:p<0.84?1:2;
+if(rm)on=-2;
+co.forEach(function(c,i){c.classList.toggle("on",on===i||on===-2)});
+odo.textContent=String(Math.max(1,Math.round(p*50))).padStart(2,"0")+" / 50";
+}
+if(rm)render();else{addEventListener("scroll",render,{passive:true});addEventListener("resize",render);render()}
+})();
+>>>>>>> 203ce85 (Redesign products hub and demos)
 </script>
 </body>
 </html>

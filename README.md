@@ -14,5 +14,8 @@ Open the `READY` URL printed in the terminal. The server starts on port `3002` a
 
 ## Contents
 
-- `index.html` and `hub.css` — products hub, project previews, interactive examples, and commission details.
-- `demos/` — standalone Somna and Vélo concepts, a SaaS concept page, and a bundled portfolio preview with its assets.
+- `index.html` — products hub (self-contained): selected work, interactive widgets, commission tiers with INR/USD toggle, and enquiry dialog.
+- `demos/somna.html` — Somna sleep brand, a scroll-driven night from 22:00 to 07:00.
+- `demos/d2c.html` — Vélo Atelier, a titanium bicycle drawn by scroll, with a build enquiry dialog.
+- `demos/saas.html` — Vortx, an agent infrastructure concept with a terminal typed by scroll.
+- `demos/portfolio/` — bundled portfolio preview and its assets (unchanged).

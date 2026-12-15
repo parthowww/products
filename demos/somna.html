@@ -1,6 +1,7 @@
-<!DOCTYPE html>
-<html lang="en" data-palette="dune">
+<!doctype html>
+<html lang="en">
 <head>
+<<<<<<< HEAD
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SOMNA — The Architecture of Deep Rest</title>
@@ -821,15 +822,55 @@
       }
     }
   </style>
+=======
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Somna — The Architecture of Deep Rest</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,600&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--night:#0d0b24;--mist:#d9d3f5;--amber:#ffb454}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--night);color:var(--mist);font:400 1.0625rem/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+a:focus-visible,button:focus-visible{outline:3px solid var(--amber);outline-offset:4px}
+.serif{font-family:Fraunces,Georgia,serif;font-weight:300;letter-spacing:-.02em}
+nav{position:fixed;inset:0 0 auto 0;z-index:10;padding:1.1rem clamp(1.25rem,5vw,4rem);display:flex;justify-content:space-between;align-items:center}
+nav b{font:600 1.375rem Fraunces,Georgia,serif}
+nav a{color:var(--mist);font-size:.9375rem}
+#top{min-height:100vh;min-height:100svh;display:grid;place-items:center;text-align:center;padding:6rem 1.25rem 3rem}
+#halo{position:relative;width:min(62vw,22rem);aspect-ratio:1;border:0;background:none;color:var(--mist);cursor:pointer;display:grid;place-items:center;margin:0 auto 2.5rem}
+#halo i{position:absolute;inset:0;border-radius:50%;border:2px solid var(--amber);box-shadow:0 0 80px #ffb45455,inset 0 0 60px #ffb45433;animation:br 10s ease-in-out infinite}
+#halo.hold i{animation-play-state:paused}
+@keyframes br{0%{transform:scale(.55)}40%{transform:scale(1)}100%{transform:scale(.55)}}
+#halo span{position:relative;display:block;font-size:1.0625rem}
+#halo strong{display:block;font:300 4.5rem/1 Fraunces,Georgia,serif;color:var(--amber)}
+h1{font-size:clamp(2.5rem,8vw,6rem);line-height:1;margin:0 0 1rem}
+#top p{max-width:30rem;margin:0 auto 2rem}
+.hint{font-size:.9375rem;opacity:.75}
+#night{height:560vh;position:relative}
+.stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#0d0b24}
+#stars i{position:absolute;width:3px;height:3px;border-radius:50%;background:var(--mist)}
+#glow{position:absolute;inset:auto 0 0 0;height:60%;background:radial-gradient(ellipse at 50% 120%,var(--amber),transparent 65%);opacity:0}
+#moon{position:absolute;width:clamp(4rem,9vw,7rem);aspect-ratio:1;border-radius:50%;background:var(--amber);box-shadow:0 0 90px 20px #ffb45466;margin:-3rem 0 0 -3rem}
+#clock{position:absolute;left:clamp(1.25rem,5vw,4rem);top:6rem;font-size:clamp(4rem,14vw,11rem);line-height:1;color:var(--mist);font-variant-numeric:tabular-nums}
+#copy{position:absolute;left:clamp(1.25rem,5vw,4rem);right:clamp(1.25rem,5vw,4rem);bottom:12vh;max-width:30rem;transition:opacity .4s}
+#copy h2{font-size:clamp(1.75rem,4vw,3rem);margin:0 0 .5rem}
+#copy p{margin:0}
+#copy small{display:block;color:var(--amber);font-weight:600;margin-bottom:.5rem}
+#rule{position:absolute;right:clamp(1.25rem,5vw,4rem);top:6rem;bottom:12vh;width:2px;background:#d9d3f533}
+#rule i{position:absolute;left:-5px;width:12px;height:12px;border-radius:50%;background:var(--amber);top:0}
+footer{padding:4rem 1.25rem 5rem;text-align:center;background:#4a2350;font-size:.9375rem}
+.rm #night{height:auto}
+.rm .stick{position:relative;height:auto;min-height:100vh}
+.rm #halo i{animation:none;transform:scale(.8)}
+</style>
+>>>>>>> 203ce85 (Redesign products hub and demos)
 </head>
 <body>
-  <!-- DUAL-ENTITY CUSTOM CURSOR (Miguel Recio System) -->
-  <div class="cur" aria-hidden="true" id="customCursor">
-    <span class="ring"></span>
-    <span class="lab" id="cursorLabel"></span>
-  </div>
-  <div class="cur-dot" aria-hidden="true" id="cursorDot"></div>
+<nav><b>Somna</b><a href="mailto:parthasarathiadhikary2812@gmail.com?subject=Somna%20concept">Discuss this concept</a></nav>
 
+<<<<<<< HEAD
   <!-- NAVIGATION -->
   <header class="site-nav container">
     <div class="nav-top-row">
@@ -842,21 +883,29 @@
         <span id="soundLabel">Rain Soundscape</span>
       </button>
     </div>
+=======
+<section id="top">
+<div>
+<button id="halo" type="button" aria-pressed="false" aria-label="Pause the breathing guide"><i></i><span><strong id="n">4</strong><em id="w" style="font-style:normal">Inhale</em></span></button>
+<h1 class="serif">Silence the waking mind.</h1>
+<p>An analog ritual for deep rest. Tap the halo to sync with the natural rhythm of release.</p>
+<span class="hint">Then scroll through the night.</span>
+</div>
+</section>
+>>>>>>> 203ce85 (Redesign products hub and demos)
 
-    <div class="nav-tools">
-      <!-- 7 OKLCH PALETTE SELECTOR -->
-      <div class="palette-switch" role="radiogroup" aria-label="Select color palette">
-        <button class="palette-btn active" data-scheme="dune" role="radio" aria-checked="true">Dune</button>
-        <button class="palette-btn" data-scheme="midnight" role="radio" aria-checked="false">Midnight</button>
-        <button class="palette-btn" data-scheme="kyoto" role="radio" aria-checked="false">Kyoto</button>
-        <button class="palette-btn" data-scheme="alabaster" role="radio" aria-checked="false">Alabaster</button>
-        <button class="palette-btn" data-scheme="nordic" role="radio" aria-checked="false">Nordic</button>
-        <button class="palette-btn" data-scheme="sakura" role="radio" aria-checked="false">Sakura</button>
-        <button class="palette-btn" data-scheme="obsidian" role="radio" aria-checked="false">Obsidian</button>
-      </div>
-    </div>
-  </header>
+<section id="night" aria-label="A night in three atmospheres">
+<div class="stick" id="sky">
+<div id="stars" aria-hidden="true"></div>
+<div id="glow" aria-hidden="true"></div>
+<div id="moon" aria-hidden="true"></div>
+<div id="clock" class="serif" aria-live="off">22:00</div>
+<div id="copy"><small id="cs"></small><h2 class="serif" id="ct"></h2><p id="cp"></p></div>
+<div id="rule" aria-hidden="true"><i id="dot"></i></div>
+</div>
+</section>
 
+<<<<<<< HEAD
   <main class="container" id="top">
     <!-- HERO -->
     <section class="hero">
@@ -1183,5 +1232,70 @@
       });
     });
   </script>
+=======
+<footer>Somna — Pure sensory architecture. Concept demo by Parthasarathi Adhikary.</footer>
+
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)};
+var clamp=function(v,a,b){return Math.min(b===undefined?1:b,Math.max(a===undefined?0:a,v))};
+var rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+if(rm)document.documentElement.classList.add("rm");
+var halo=$("#halo"),n=$("#n"),w=$("#w"),hold=false,off=0,t0=performance.now();
+halo.onclick=function(){
+hold=!hold;halo.classList.toggle("hold",hold);halo.setAttribute("aria-pressed",hold);
+if(hold){w.textContent="Tap to resume";n.textContent="·"}else{t0=performance.now()}
+};
+function breathe(){
+if(!hold&&!rm){
+var s=((performance.now()-t0)/1000)%10;
+if(s<4){w.textContent="Inhale";n.textContent=Math.ceil(4-s)}
+else{w.textContent="Exhale";n.textContent=Math.ceil(10-s)}
+}
+}
+setInterval(breathe,200);
+if(rm){w.textContent="Breathe";n.textContent="4"}
+
+var seed=7;function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
+var st=$("#stars"),stars=[];
+for(var i=0;i<70;i++){var d=document.createElement("i");d.style.left=(rnd()*100)+"%";d.style.top=(rnd()*75)+"%";d.dataset.o=(0.3+rnd()*0.7).toFixed(2);st.appendChild(d);stars.push(d)}
+var stops=[[0,[13,11,36]],[0.44,[8,8,26]],[0.78,[27,18,64]],[1,[74,35,80]]];
+function bg(p){
+for(var i=1;i<stops.length;i++){
+if(p<=stops[i][0]){
+var a=stops[i-1],b=stops[i],t=(p-a[0])/(b[0]-a[0]);
+return "rgb("+[0,1,2].map(function(k){return Math.round(a[1][k]+(b[1][k]-a[1][k])*t)}).join(",")+")";
+}}
+return "rgb(74,35,80)";
+}
+var ph=[
+{s:"22:00 to 02:00",t:"Midnight Rain",p:"Gentle warm drops filtered through cold glass. Releases alpha waves for sleep onset."},
+{s:"02:00 to 05:00",t:"Solitude",p:"Deep resonant low-frequency hum. Designed for deep delta-wave physical recovery."},
+{s:"05:00 to 07:00",t:"First Light",p:"Slow rising harmonic warmth. Eases the nervous system into waking clarity."}
+];
+var night=$("#night"),sky=$("#sky"),moon=$("#moon"),clk=$("#clock"),glow=$("#glow"),dot=$("#dot"),cs=$("#cs"),ct=$("#ct"),cp=$("#cp"),copy=$("#copy"),cur=-1;
+function show(i){
+cur=i;copy.style.opacity=0;
+setTimeout(function(){cs.textContent=ph[i].s;ct.textContent=ph[i].t;cp.textContent=ph[i].p;copy.style.opacity=1},200);
+}
+function render(){
+var r=night.getBoundingClientRect(),d=night.offsetHeight-innerHeight;
+var p=rm?0.5:clamp(-r.top/d);
+sky.style.background=bg(p);
+var m=(22*60+p*540)%1440,h=Math.floor(m/60),mm=Math.floor(m%60);
+clk.textContent=String(h).padStart(2,"0")+":"+String(mm).padStart(2,"0");
+moon.style.left=(8+84*p)+"%";
+moon.style.top=(78-56*Math.sin(Math.PI*p))+"%";
+glow.style.opacity=clamp((p-0.7)/0.3)*0.7;
+var so=1-clamp((p-0.7)/0.25);
+stars.forEach(function(s){s.style.opacity=(s.dataset.o*so)});
+dot.style.top="calc("+(p*100)+"% - 6px)";
+var i=p<0.444?0:p<0.778?1:2;
+if(i!==cur)show(i);
+}
+if(rm){show(0);render()}else{addEventListener("scroll",render,{passive:true});addEventListener("resize",render);show(0);render()}
+})();
+</script>
+>>>>>>> 203ce85 (Redesign products hub and demos)
 </body>
 </html>
