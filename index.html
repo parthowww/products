@@ -98,6 +98,13 @@ dialog h2{font-size:2rem;margin:1rem 0 .5rem}
 .rm #sub{opacity:1}
 .rm #route{display:none}
 @media (max-width:820px){.wgrid,.tgrid{grid-template-columns:1fr}}
+
+/* Centered name mark that shrinks into the fixed navigation logo. */
+#brand-gate{position:fixed;inset:0;z-index:40;pointer-events:none}
+#brand-gate::before{content:"";position:absolute;inset:0;background:var(--g);opacity:var(--brand-cover,1)}
+#brand-flight{position:absolute;top:50vh;left:50vw;display:block;transform:translate(-50%,-50%);color:var(--m);font:700 clamp(3rem,9vw,9rem)/.98 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:-.055em;text-align:center;white-space:normal;max-width:90vw;text-decoration:none;will-change:left,top,transform,font-size;pointer-events:auto}
+body.has-brand-flight nav>a{visibility:hidden}
+@media(max-width:820px){#brand-flight{font-size:clamp(2.7rem,11vw,4.5rem);max-width:88vw}}
 </style>
 </head>
 <body>
@@ -109,6 +116,7 @@ dialog h2{font-size:2rem;margin:1rem 0 .5rem}
 <a href="https://www.parthasarathiadhikary.in" target="_blank" rel="noopener noreferrer">Main portfolio ↗</a>
 </div>
 </nav>
+<div id="brand-gate"><a id="brand-flight" href="https://www.parthasarathiadhikary.in" aria-label="Parthasarathi Adhikary home">Parthasarathi Adhikary</a></div>
 
 <main>
 <div class="tall" id="hero"><div class="stick">
@@ -234,6 +242,28 @@ var back=function(t){var c=1.70158;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1
 var rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
 var root=document.documentElement;
 if(rm)root.classList.add("rm");
+var navBrand=$("nav>a"),brandGate=$("#brand-gate"),brandFlight=$("#brand-flight");
+var brandTarget=navBrand?navBrand.getBoundingClientRect():{left:0,top:0};
+var brandSize=navBrand?parseFloat(getComputedStyle(navBrand).fontSize):14;
+var brandWeight=navBrand?(parseInt(getComputedStyle(navBrand).fontWeight,10)||600):600;
+function updateBrand(){
+ if(!brandFlight)return;
+ var p=rm?1:clamp(scrollY/(innerHeight*.72)),t=p*p*(3-2*p);
+ var start=Math.min(144,Math.max(48,innerWidth*.09));
+ brandFlight.style.left=(innerWidth*.5+(brandTarget.left-innerWidth*.5)*t)+"px";
+ brandFlight.style.top=(innerHeight*.5+(brandTarget.top-innerHeight*.5)*t)+"px";
+ brandFlight.style.transform="translate("+(-50*(1-t))+"%,"+(-50*(1-t))+"%)";
+ brandFlight.style.fontSize=(start+(brandSize-start)*t)+"px";
+ brandFlight.style.fontWeight=(700+(brandWeight-700)*t).toFixed(0);
+ brandFlight.style.letterSpacing=(-.055*(1-t)*(start+(brandSize-start)*t))+"px";
+ brandFlight.style.lineHeight=(.98+.62*t).toFixed(2);
+ brandFlight.style.whiteSpace=t>.82?"nowrap":"normal";
+ brandFlight.style.maxWidth=t>.82?"none":"90vw";
+ brandFlight.style.textAlign=t>.82?"left":"center";
+ brandGate.style.setProperty("--brand-cover",String(1-t));
+}
+if(brandFlight){document.body.classList.add("has-brand-flight");updateBrand()}
+
 
 var inr=$("#inr"),usd=$("#usd"),amts=$$(".amt");
 function cur(k){
@@ -284,9 +314,10 @@ var mq=$("#mq"),band=mq.parentNode,ph="pages that sell   interactions that teach
 mq.textContent=ph+ph+ph+ph;
 var mx=0,last=scrollY,vel=0,narrow=false;
 function check(){narrow=innerWidth<820;root.classList.toggle("narrow",narrow)}
-check();addEventListener("resize",check);
+check();addEventListener("resize",function(){check();if(navBrand){brandTarget=navBrand.getBoundingClientRect();brandSize=parseFloat(getComputedStyle(navBrand).fontSize);brandWeight=parseInt(getComputedStyle(navBrand).fontWeight,10)||600;updateBrand()}});
 
 function render(){
+updateBrand();
 var p=prog(hero),z=clamp((p-0.8)/0.2);
 words.forEach(function(w,i){
 var q=clamp(p/0.5*1.2-i*0.12);
